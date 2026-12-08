@@ -1,0 +1,9 @@
+.git
+.git/**
+.assetsignore
+wrangler.jsonc
+README.md
+docs
+docs/**
+scripts
+scripts/**
