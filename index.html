@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#161617">
+  <title>蓝昴商店 | AI 订阅与创作工具</title>
+  <meta name="description" content="AI 订阅与创作工具目录，明码参考价，QQ 人工核对账号与确认报价后交付。">
+  <link rel="stylesheet" href="shop.css?v=20261207a">
+</head>
+<body>
+  <header class="gnav">
+    <div class="wrap gnav-in">
+      <a class="gnav-brand" href="./">蓝昴商店</a>
+      <nav class="gnav-links" aria-label="商店导航">
+        <a href="#catalog" aria-current="page">选购商品</a>
+        <a href="#buying">购买说明</a>
+        <a href="faq.html">常见问题</a>
+        <button type="button" class="theme-btn" id="theme-toggle" aria-label="切换明暗外观" title="切换明暗外观">◐</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- 区块 1 · 深色主视觉 -->
+    <section class="sec-hero" aria-labelledby="hero-title">
+      <div class="wrap hero-grid">
+        <div>
+          <p class="hero-kicker" id="hero-kicker">精选个人订阅</p>
+          <h1 class="hero-title" id="hero-title">ChatGPT Plus</h1>
+          <p class="hero-sub" id="hero-sub">在自己的账号上开通一个月 Plus，人工核对账号资格后交付。</p>
+          <p class="hero-price tnum" id="hero-price">¥124 <span>/ 1个月</span></p>
+          <div class="hero-actions">
+            <button type="button" class="btn btn-primary" id="hero-cta">查看套餐详情</button>
+            <a class="tlink tlink-dark" href="#catalog">浏览全部在售</a>
+          </div>
+        </div>
+        <div class="hero-stage">
+          <img id="hero-art" src="images/products/sz-openai-product.webp" alt="ChatGPT Plus" width="360" height="360">
+        </div>
+      </div>
+    </section>
+
+    <!-- 区块 2 · 浅灰底阶梯对比带 -->
+    <section class="sec sec-gray" id="plans-section" aria-labelledby="plans-title">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <h2 id="plans-title">Telegram Premium</h2>
+            <p>按需选择会员期限，官方直充到账。</p>
+          </div>
+        </div>
+        <div class="plan-grid" id="plan-grid"></div>
+      </div>
+    </section>
+
+    <!-- 区块 3 · 纯白底在售商品目录 -->
+    <section class="sec sec-white" id="catalog" aria-labelledby="catalog-title">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <h2 id="catalog-title">当前可咨询商品</h2>
+            <p>所有标价为当前参考价，付款前由店主人工确认库存与账号资格。</p>
+          </div>
+          <label class="search-box" aria-label="搜索商品">
+            <input id="search-input" type="search" placeholder="搜索 ChatGPT、Telegram、Gemini…">
+          </label>
+        </div>
+
+        <div class="filter-bar" id="filter-bar" role="group" aria-label="商品分类筛选"></div>
+        <p class="result-meta" id="result-meta" role="status" aria-live="polite">正在加载目录…</p>
+        <div class="shop-grid" id="active-grid"></div>
+        <div class="empty-state" id="empty-state" hidden>没有匹配的可售商品，试试切换分类或在下方参考目录中查看。</div>
+
+        <details class="archive-disclosure" id="archive-disclosure" hidden>
+          <summary id="archive-summary">查看暂未开放的参考目录</summary>
+          <div class="shop-grid" id="archive-grid"></div>
+        </details>
+      </div>
+    </section>
+
+    <!-- 区块 4 · 浅灰底购买说明 -->
+    <section class="sec sec-gray" id="buying" aria-labelledby="buying-title">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <h2 id="buying-title">购买，先聊清楚。</h2>
+            <p>人工接单，页面不扣款、不自动发货，确认后再付款。</p>
+          </div>
+        </div>
+        <div class="guide-grid">
+          <article class="guide-card">
+            <div class="guide-step">01 · 选定商品</div>
+            <h3>核对周期与说明</h3>
+            <p>在目录点击商品查看适用账号、交付方式与质保范围，不需要提供账号密码。</p>
+          </article>
+          <article class="guide-card">
+            <div class="guide-step">02 · 确认报价</div>
+            <h3>QQ 联系店主核验</h3>
+            <p>告知商品名与当前账号状态，店主确认最新库存、最终价格与预计交付时间。</p>
+          </article>
+          <article class="guide-card">
+            <div class="guide-step">03 · 付款交付</div>
+            <h3>人工开通或发码</h3>
+            <p>双方确认无误后按约定方式付款，店主安排开通或发送激活信息。</p>
+          </article>
+        </div>
+
+        <div class="contact-strip">
+          <p><strong>人工接单 QQ：3126477562</strong> · 添加时请备注商品名称</p>
+          <div class="contact-actions">
+            <a class="btn btn-primary" href="https://wpa.qq.com/msgrd?v=3&uin=3126477562&site=qq&menu=yes" target="_blank" rel="noopener">通过 QQ 咨询 ↗</a>
+            <button type="button" class="btn btn-secondary" id="copy-qq-inline">复制 QQ 号</button>
+            <a class="tlink" href="faq.html">查看常见问题</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="shop-footer">
+    <div class="wrap footer-in">
+      <span>蓝昴商店 · 人工咨询与代购服务</span>
+      <div class="footer-links">
+        <a href="#catalog">商品目录</a>
+        <a href="#buying">购买说明</a>
+        <a href="faq.html">常见问题</a>
+        <a href="https://wpa.qq.com/msgrd?v=3&uin=3126477562&site=qq&menu=yes" target="_blank" rel="noopener">QQ 咨询</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 商品详情弹窗 -->
+  <dialog class="detail-dialog" id="detail-dialog" aria-labelledby="detail-title">
+    <div class="dialog-head">
+      <div>
+        <div class="product-cat" id="detail-category"></div>
+        <h2 id="detail-title"></h2>
+        <p class="dialog-price tnum" id="detail-price"></p>
+      </div>
+      <button type="button" class="dialog-close" id="detail-close" aria-label="关闭详情">×</button>
+    </div>
+
+    <div class="detail-box">
+      <h3>商品说明</h3>
+      <p id="detail-note"></p>
+    </div>
+
+    <div class="detail-box">
+      <h3>规格与交付信息</h3>
+      <dl class="detail-meta" id="detail-meta"></dl>
+    </div>
+
+    <div class="detail-box" id="detail-steps-box">
+      <h3>购买流程</h3>
+      <ol class="detail-steps">
+        <li>通过 QQ 联系店主，说明商品名称与账号现状。</li>
+        <li>店主确认账号资格、最新库存与最终成交价。</li>
+        <li>确认后付款，人工安排开通或发送激活信息。</li>
+      </ol>
+    </div>
+
+    <p class="detail-note">页面价格为当前参考价，人工接单不在此页面扣款或自动发货；请勿发送账号密码或验证码。</p>
+
+    <div class="dialog-actions" id="detail-actions">
+      <a class="btn btn-primary" id="detail-qq-link" target="_blank" rel="noopener">通过 QQ 咨询购买 ↗</a>
+      <button type="button" class="btn btn-secondary" id="detail-copy-qq">复制 QQ 号</button>
+    </div>
+    <p class="copy-feedback" id="detail-copy-feedback" role="status" aria-live="polite">接单 QQ：3126477562</p>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="theme.js?v=20261207a"></script>
+  <script type="module" src="shop.js?v=20261207a"></script>
+</body>
+</html>
