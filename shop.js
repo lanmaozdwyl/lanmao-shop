@@ -3,8 +3,8 @@ import { validateCatalog, productDetails, availabilityLabels } from './lib/catal
 const QQ_NUMBER = '3126477562';
 const QQ_URL = `https://wpa.qq.com/msgrd?v=3&uin=${QQ_NUMBER}&site=qq&menu=yes`;
 const DARK_MEDIA_IMAGES = new Set([
-  'images/products/sz-openai-product.webp',
-  'images/products/sz-grok-logo-white.webp',
+  'images/products/openai-product.webp',
+  'images/products/grok-logo-white.webp',
 ]);
 
 let allProducts = [];

@@ -1,7 +1,6 @@
 /* ==========================================================================
    蓝昴商店 · 独立设计系统
-   设计原则融合 suzhe-ui（商务语气：白/浅灰/黑三色交替、唯一强调蓝、胶囊主按钮、
-   少即是多）与 suzhe-graphite（深色中性石墨不透明实色层级、零 blur、零 :has()）。
+   三色交替区块（白 / 浅灰 / 深黑）、唯一强调蓝、中性石墨不透明深色层级。
    ========================================================================== */
 :root {
   --f-text: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display",
@@ -49,7 +48,7 @@
   --sh-pop: 0 20px 60px rgba(0, 0, 0, 0.22);
 }
 
-/* 深色模式：中性石墨不透明实色层级（suzhe-graphite） */
+/* 深色模式：中性石墨不透明实色层级 */
 @media (prefers-color-scheme: dark) {
   body:not([data-theme="light"]) {
     --bg: #191919;
@@ -182,7 +181,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 }
 .theme-btn:hover { color: #ffffff; border-color: rgba(255, 255, 255, 0.28); }
 
-/* ---------- 按钮与文字链接（suzhe-ui 胶囊按钮 + CSS ›） ---------- */
+/* ---------- 按钮与文字链接（胶囊按钮 + CSS ›） ---------- */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -556,7 +555,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   border-color: var(--line-strong);
 }
 
-/* 暂未开放参考目录折叠区（suzhe-ui 第 5 条：默认隐藏不可用项） */
+/* 暂未开放参考目录折叠区（默认折叠收纳） */
 .archive-disclosure {
   margin-top: 32px;
   border-top: 1px solid var(--line);
