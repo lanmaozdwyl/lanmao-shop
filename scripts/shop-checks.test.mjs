@@ -72,6 +72,25 @@ test('暂不可供货的商品可以保留有效标价', t => {
   run(fixture(t, s => { s.products[0].availability = 'unavailable'; }), fullCheck);
 });
 
+// 独立写出合成样本应得的报价，不用待测公式生成期望值。
+for (const [name, cost, targetPercent, priceDecimals, price] of [
+  ['目标比例下限', 95, 5, 0, 100],
+  ['目标比例上限', 85, 15, 0, 100],
+  ['整数售价上调至可用下限', 9.20, 5, 0, 10],
+  ['整数售价下调至可用上限', 8.80, 15, 0, 10],
+  ['整数售价半数进位', 9.45, 10, 0, 11],
+  ['按分核价', 0.19, 5, 2, 0.20],
+]) {
+  test(name, t => {
+    const dir = fixture(t, s => {
+      Object.assign(s.costs[0], { cost, targetPercent, priceDecimals });
+      s.products[0].price = price;
+    });
+    run(dir, priceCheck);
+    run(dir, fullCheck);
+  });
+}
+
 const catalogErrors = [
   ['目录不是数组', s => { s.products = {}; }, /商品列表必须为数组/],
   ['目录和核价表同时清空', s => { s.products = []; s.costs = []; }, /商品列表不能为空/],
@@ -110,6 +129,7 @@ const pricingErrors = [
   ['成本类型错误', s => { s.costs[0].cost = '9'; }, /无效成本：甲/],
   ['成本折算为零分', s => { s.costs[0].cost = 0.001; s.products[0].price = 0; }, /无效成本.*甲/],
   ['目标比例超出既有范围', s => { s.costs[0].targetPercent = 100; }, /无效目标比例.*甲/],
+  ['没有可用整数售价', s => { s.costs[0].cost = 0.50; }, /没有满足.*可用售价：甲/],
   ['不支持的精度', s => { s.costs[0].priceDecimals = 1; }, /无效价格精度：甲/],
   ['无效销售数量', s => { s.costs[0].units = 0; }, /无效销售数量：甲/],
 ];
