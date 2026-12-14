@@ -26,3 +26,15 @@ node --test scripts/shop-checks.test.mjs
 - 修复后首批全部通过。扩充至 34 例后退出 0，2 个正常样本通过，32 个异常样本均按预期退出 1 并命中对应提示，0 失败、0 跳过。
 - 全量检查及只读核价均退出 0，51 项商品、22 项核价。对照基线检查商品、核价表、图片、页面、样式和部署文件，无差异。
 - 初始计划保存点 `abe172cf1b9db2bf100e788ab8b53ea3b5706d1d`。下一步接入并核验只读工作流，完成提交复测和回退说明。远端未运行。
+
+## Actions 与合并建议
+
+- 工作流 `Shop checks` 仅有一个作业，作业 ID 与稳定检查名均为 `shop-checks`。监听 `pull_request` 默认活动和 `main` 的 `push`，无路径过滤。使用 Ubuntu、Node.js 24、5 分钟超时，仓库权限仅 `contents: read`，检出不保留凭据。不安装依赖，不写回报价，无发布步骤。
+- 本地使用 Ruby Psych 解析 YAML，断言事件、唯一作业、权限、版本、超时、步骤和上列三条命令，退出 0。全量检查内部已经核价，工作流再显式运行一次单项只读核价，便于单独复核入口。
+- 经授权在 GitHub 实跑并确认检查来源后，可为 `main` 建规则集，要求通过 PR 合并并启用 **Require status checks to pass**，选 GitHub Actions 的 `shop-checks`，限制直接推送和绕过。保持作业名唯一且稳定。
+- README 描述 Cloudflare Pages 连接 Git 的 `main`，构建命令留空、根目录发布。按此模式，推送后 Pages 可独立开始部署，Actions 与 Pages 的完成顺序没有保证。此工作流本身不会拦截合并或部署，尚未修改任何远端规则或发布设置。
+
+## 保存点
+
+- 检查和测试提交 `c56549134a3c930ae5fdbcf5d53079fcef6d691d`
+- 待从工作流提交的干净导出复测。GitHub 托管运行和 Cloudflare 部署均未执行。
