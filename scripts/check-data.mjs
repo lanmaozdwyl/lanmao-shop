@@ -1,5 +1,5 @@
-import { readFileSync } from 'node:fs';
-import { basename } from 'node:path';
+import { readdirSync, readFileSync } from 'node:fs';
+import { basename, extname, join } from 'node:path';
 import { availabilityLabels, validateCatalog } from '../lib/catalog.mjs';
 
 export function readList(file, label) {
@@ -27,6 +27,52 @@ export function readCatalog(file) {
     }
   }
   return validateCatalog(products);
+}
+
+export function readWebpDimensions(buffer) {
+  if (buffer.length < 30 || buffer.toString('ascii', 0, 4) !== 'RIFF' || buffer.toString('ascii', 8, 12) !== 'WEBP') {
+    throw new Error('无效的 WebP 文件头');
+  }
+  const chunk = buffer.toString('ascii', 12, 16);
+  if (chunk === 'VP8X') {
+    return {
+      width: 1 + buffer.readUIntLE(24, 3),
+      height: 1 + buffer.readUIntLE(27, 3),
+    };
+  }
+  if (chunk === 'VP8 ') {
+    const limit = Math.min(buffer.length - 7, 40);
+    for (let i = 20; i <= limit; i += 1) {
+      if (buffer[i] === 0x9d && buffer[i + 1] === 0x01 && buffer[i + 2] === 0x2a) {
+        return {
+          width: buffer.readUInt16LE(i + 3) & 0x3fff,
+          height: buffer.readUInt16LE(i + 5) & 0x3fff,
+        };
+      }
+    }
+    throw new Error('无法解析 VP8 关键帧尺寸');
+  }
+  if (chunk === 'VP8L') {
+    const bits = buffer.readUInt32LE(21);
+    return {
+      width: (bits & 0x3fff) + 1,
+      height: ((bits >> 14) & 0x3fff) + 1,
+    };
+  }
+  throw new Error(`不支持的 WebP 块类型：${chunk}`);
+}
+
+export function collectFiles(dir, extensions) {
+  const results = [];
+  for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    const full = join(dir, entry.name);
+    if (entry.isDirectory()) {
+      results.push(...collectFiles(full, extensions));
+    } else if (entry.isFile() && extensions.has(extname(entry.name).toLowerCase())) {
+      results.push(full);
+    }
+  }
+  return results.sort();
 }
 
 // 子命令继承了标准错误，失败时无需重复打印命令和调用栈。

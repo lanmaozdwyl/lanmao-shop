@@ -141,3 +141,50 @@ for (const [name, change, diagnostic] of pricingErrors) {
     run(dir, fullCheck, diagnostic);
   });
 }
+
+// 1x1 VP8L WebP sample bytes (RIFF + WEBP + VP8L)
+const validWebp1x1 = Buffer.from('UklGRh4AAABXRUJQVlA4TBEAAAAvAAAAAAfQ//73v/+BiOh/AAA=', 'base64');
+
+test('WebP 尺寸匹配通过校验', t => {
+  const dir = fixture(t, s => {
+    writeFileSync(join(s.dir, 'images/products/ok.webp'), validWebp1x1);
+    s.products[0].image = 'images/products/ok.webp';
+    s.products[0].imageWidth = 1;
+    s.products[0].imageHeight = 1;
+  });
+  run(dir, fullCheck);
+});
+
+const extraChecks = [
+  ['WebP 宽高与目录声明不符', s => {
+    writeFileSync(join(s.dir, 'images/products/bad-dim.webp'), validWebp1x1);
+    s.products[0].image = 'images/products/bad-dim.webp';
+    s.products[0].imageWidth = 480;
+    s.products[0].imageHeight = 480;
+  }, /WebP 图片尺寸与目录不符/],
+  ['损坏的 WebP 文件头', s => {
+    writeFileSync(join(s.dir, 'images/products/broken.webp'), Buffer.from('not-a-webp'));
+    s.products[0].image = 'images/products/broken.webp';
+    s.products[0].imageWidth = 1;
+    s.products[0].imageHeight = 1;
+  }, /无效的 WebP 文件头/],
+  ['docs 目录包含敏感来源词', s => {
+    mkdirSync(join(s.dir, 'docs'), { recursive: true });
+    writeFileSync(join(s.dir, 'docs/leak.json'), '{"source":"https://suzhe.ai/x"}');
+  }, /docs\/leak\.json.*敏感来源词/],
+  ['docs 目录包含旧文件前缀', s => {
+    mkdirSync(join(s.dir, 'docs'), { recursive: true });
+    writeFileSync(join(s.dir, 'docs/legacy.md'), 'file: images/products/sz-old.webp');
+  }, /docs\/legacy\.md.*敏感来源词/],
+  ['存在未被引用孤儿图片', s => {
+    writeFileSync(join(s.dir, 'images/products/orphan.png'), png);
+  }, /孤儿图片.*orphan\.png/],
+  ['shop.js 包含 innerHTML', s => {
+    const jsPath = join(s.dir, 'shop.js');
+    writeFileSync(jsPath, readFileSync(jsPath, 'utf8') + '\n// x.innerHTML = y;\n');
+  }, /不得使用 innerHTML/],
+];
+
+for (const [name, change, diagnostic] of extraChecks) {
+  test(name, t => run(fixture(t, change), fullCheck, diagnostic));
+}

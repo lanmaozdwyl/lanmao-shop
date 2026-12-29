@@ -34,13 +34,20 @@ function showToast(msg) {
 }
 
 async function copyQQ(feedbackEl) {
+  const dialogOpen = Boolean(el('detail-dialog')?.open);
   try {
     await navigator.clipboard.writeText(QQ_NUMBER);
-    showToast(`已复制店主 QQ：${QQ_NUMBER}`);
-    if (feedbackEl) feedbackEl.textContent = `已复制 QQ：${QQ_NUMBER}，打开 QQ 搜索添加并备注商品名称`;
+    if (!dialogOpen) showToast(`已复制店主 QQ：${QQ_NUMBER}`);
+    if (feedbackEl) {
+      feedbackEl.dataset.state = 'copied';
+      feedbackEl.textContent = `已复制 QQ：${QQ_NUMBER}，打开 QQ 搜索添加并备注商品名称`;
+    }
   } catch {
-    showToast(`请手动复制 QQ：${QQ_NUMBER}`);
-    if (feedbackEl) feedbackEl.textContent = `请手动复制 QQ：${QQ_NUMBER}`;
+    if (!dialogOpen) showToast(`请手动复制 QQ：${QQ_NUMBER}`);
+    if (feedbackEl) {
+      feedbackEl.dataset.state = 'manual';
+      feedbackEl.textContent = `请手动复制 QQ：${QQ_NUMBER}`;
+    }
   }
 }
 
@@ -136,7 +143,9 @@ function openDetail(product) {
   qqLink.hidden = isOff;
   qqLink.href = QQ_URL;
   el('detail-actions').hidden = isOff;
-  el('detail-copy-feedback').textContent = isOff
+  const feedbackEl = el('detail-copy-feedback');
+  delete feedbackEl.dataset.state;
+  feedbackEl.textContent = isOff
     ? '该商品当前暂未开放接单，仅供参考规格。'
     : `接单 QQ：${QQ_NUMBER}（添加时请备注「${product.name}」）`;
 
@@ -150,10 +159,16 @@ function renderHeroAndPlans() {
     el('hero-kicker').textContent = `${featured.category} · 精选订阅`;
     el('hero-title').textContent = featured.name;
     el('hero-sub').textContent = featured.note;
-    el('hero-price').innerHTML = `${formatPrice(featured.price)} <span>/ ${featured.period}</span>`;
+    const heroPrice = el('hero-price');
+    const periodSpan = document.createElement('span');
+    periodSpan.textContent = `/ ${featured.period}`;
+    heroPrice.replaceChildren(`${formatPrice(featured.price)} `, periodSpan);
     if (featured.image) {
-      el('hero-art').src = featured.image;
-      el('hero-art').alt = featured.name;
+      const heroArt = el('hero-art');
+      heroArt.src = featured.image;
+      heroArt.alt = featured.name;
+      if (featured.imageWidth) heroArt.width = featured.imageWidth;
+      if (featured.imageHeight) heroArt.height = featured.imageHeight;
     }
     el('hero-cta').onclick = () => openDetail(featured);
   }
@@ -176,7 +191,7 @@ function renderHeroAndPlans() {
     per.textContent = plan.period;
     const note = document.createElement('span');
     note.className = 'plan-note';
-    note.textContent = plan.delivery || '人工直充';
+    note.textContent = plan.delivery || 'QQ 人工确认';
     left.append(per, note);
     const pr = document.createElement('span');
     pr.className = 'plan-price tnum';
